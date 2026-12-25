@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Marco Magdy — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f9; --card:#fff; --ink:#15181f; --muted:#5b6472; --line:#e2e7f0;
+  --teal:#0e7c9c; --teal-d:#0a6480; --teal-soft:#e3f2f7;
+  --purple:#7c3aed; --purple-soft:#efe9fd;
+  --green:#0e8a5f; --green-soft:#e2f4ec;
+  --amber:#9a6a12; --amber-soft:#fdf3dd;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(21,32,54,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rajdhani,system-ui,sans-serif;font-size:18px;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.display{font-family:Orbitron,Rajdhani,sans-serif;line-height:1.15;margin:0}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:84px 0 20px}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);font-weight:700}
+.sec-head p{color:var(--muted);margin:10px 0 0;font-size:18px}
+.teal{color:var(--teal)} .purple{color:var(--purple)} .green{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(242,244,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;min-height:64px}
+.logo{font-family:Orbitron,sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;color:var(--ink);margin-right:auto;padding:10px 0}
+.logo:hover{text-decoration:none}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{color:var(--ink);font-weight:600;font-size:17px;padding:10px 2px}
+.nav-links a:hover{color:var(--teal);text-decoration:none}
+.btn-contact{border:1px solid #bcd9e4;background:var(--teal-soft);color:var(--teal-d)!important;border-radius:8px;padding:8px 18px!important;
+  font-family:Orbitron,sans-serif;font-size:12px!important;letter-spacing:.12em}
+.menu-btn{display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;
+  align-items:center;justify-content:center;color:var(--ink)}
+.menu-btn svg{width:22px;height:22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:76px 0 84px;
+  background:
+    radial-gradient(560px 380px at 8% 18%,rgba(14,124,156,.10),transparent 65%),
+    radial-gradient(620px 420px at 96% 70%,rgba(124,58,237,.09),transparent 65%),
+    var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
+.kicker{color:var(--teal);font-weight:700;letter-spacing:.28em;font-size:14px;text-transform:uppercase;margin:0 0 18px}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:800;text-transform:uppercase}
+.hero h1 .last{display:block;color:#3d4454}
+.hero .role{font-family:Orbitron,sans-serif;font-weight:600;font-size:clamp(15px,2vw,19px);margin:22px 0 0}
+.hero .role .slash{color:var(--teal)}
+.hero .intro{color:var(--muted);max-width:34em;margin:18px 0 0;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:9px;padding:14px 26px;min-height:50px;
+  font-family:Orbitron,sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:1px solid transparent}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials a{width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.socials a:hover{color:var(--teal);border-color:var(--teal)}
+.socials svg{width:20px;height:20px}
+.avatar-box{text-align:center}
+.avatar{width:min(340px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:2px solid #cfe3ec;background:linear-gradient(160deg,#eef4fa,#e6ecf6);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(14,124,156,.14)}
+.avatar .mm{font-family:Orbitron,sans-serif;font-size:clamp(64px,10vw,96px);font-weight:800;color:var(--teal);letter-spacing:.02em}
+.open-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:8px 18px;font-weight:700;font-size:15px;margin-top:-22px;position:relative;box-shadow:var(--shadow)}
+.open-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.about-main{padding:30px}
+.about-main p{margin:0 0 16px;color:#2c333f}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--line);padding-top:22px;margin-top:6px}
+.stat .num{font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,27px)}
+.stat .lbl{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.side-cards{display:grid;gap:22px}
+.side-card{padding:24px 26px}
+.icon-chip{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.icon-chip svg{width:20px;height:20px}
+.ic-teal{background:var(--teal-soft);color:var(--teal-d)}
+.ic-purple{background:var(--purple-soft);color:var(--purple)}
+.ic-green{background:var(--green-soft);color:var(--green)}
+.ic-amber{background:var(--amber-soft);color:var(--amber)}
+.side-card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.side-card p{margin:0;color:var(--muted)}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.skill-card{padding:28px}
+.skill-card .head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.skill-card .head .icon-chip{margin:0;border-radius:10px}
+.skill-card h3{font-size:18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#f0f2f7;border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-weight:600;font-size:16px}
+.chip .lvl{color:var(--muted);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;margin-top:28px;color:var(--muted);font-size:16px}
+.legend b{color:var(--ink)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.filter-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 22px;min-height:44px;
+  font-family:Rajdhani,sans-serif;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
+.filter-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{display:flex;flex-direction:column;overflow:hidden}
+.project[hidden]{display:none}
+.project .thumb{height:150px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.project .thumb svg{width:74px;height:74px;opacity:.9}
+.thumb-teal{background:linear-gradient(150deg,#e7f3f8,#d8ecf3);color:var(--teal)}
+.thumb-purple{background:linear-gradient(150deg,#f0eafd,#e3d8fb);color:var(--purple)}
+.thumb-green{background:linear-gradient(150deg,#e4f5ec,#d2eedd);color:var(--green)}
+.project .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.project .meta{color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px}
+.project h3{font-size:19px;font-weight:700;margin:10px 0 8px}
+.project p{margin:0;color:#39414e;flex:1}
+.project .chips{margin-top:16px}
+.project .chips .chip{font-size:14px;padding:4px 10px}
+.project .links{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.project .links a{font-weight:700;display:inline-flex;align-items:center;gap:7px;padding:6px 0}
+.project .links svg{width:17px;height:17px}
+
+/* timelines */
+.timeline{position:relative;max-width:980px;margin:0 auto}
+.timeline::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:2px;margin-left:-1px;
+  background:linear-gradient(var(--teal),var(--purple))}
+.t-item{position:relative;width:calc(50% - 44px);margin-bottom:30px}
+.t-item:nth-child(odd){margin-right:auto;text-align:left}
+.t-item:nth-child(even){margin-left:auto}
+.t-dot{position:absolute;top:20px;width:38px;height:38px;border-radius:50%;background:var(--card);
+  display:flex;align-items:center;justify-content:center;z-index:1}
+.t-dot svg{width:18px;height:18px}
+.t-item:nth-child(odd) .t-dot{right:-63px}
+.t-item:nth-child(even) .t-dot{left:-63px}
+.dot-teal{border:2px solid var(--teal);color:var(--teal-d)}
+.dot-purple{border:2px solid var(--purple);color:var(--purple)}
+.dot-green{border:2px solid var(--green);color:var(--green)}
+.t-card{padding:24px 26px}
+.t-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:space-between}
+.t-date{color:var(--teal-d);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;gap:7px;align-items:center}
+.t-date svg{width:15px;height:15px}
+.badge{border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-current{background:var(--green-soft);color:#0a6b49}
+.badge-progress{background:var(--amber-soft);color:var(--amber)}
+.badge-verified{background:#eef1f6;color:#47536b}
+.t-type{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.t-card h3{font-size:18px;font-weight:700;margin:12px 0 4px}
+.t-org{font-weight:700;color:#2c333f;margin:0}
+.t-loc{color:var(--muted);margin:2px 0 0;font-size:16px}
+.t-card ul{margin:14px 0 0;padding:0;list-style:none}
+.t-card li{color:#39414e;padding-left:20px;position:relative;margin-bottom:6px}
+.t-card li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;border:2px solid var(--teal)}
+
+/* certificates */
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cert{padding:26px}
+.cert .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.cert .icon-chip{margin:0}
+.cert h3{font-size:17px;font-weight:700}
+.cert .issuer{font-weight:700;color:#2c333f;margin:8px 0 0}
+.cert .issued{color:var(--muted);margin:10px 0 0;display:flex;gap:8px;align-items:center;font-size:16px}
+.cert .issued svg{width:15px;height:15px}
+.achievement{margin-top:24px;padding:22px 26px;display:flex;gap:18px;align-items:center;border-left:4px solid var(--green)}
+.achievement .icon-chip{margin:0;flex:none;width:48px;height:48px}
+.achievement h3{font-size:17px;font-weight:700}
+.achievement p{margin:3px 0 0;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start;max-width:980px;margin:0 auto}
+.contact-card{padding:28px}
+.contact-row{display:flex;gap:16px;align-items:center;padding:12px 0}
+.contact-row .icon-chip{margin:0;flex:none}
+.contact-row h3{font-size:15px;font-weight:700}
+.contact-row p,.contact-row a.val{margin:1px 0 0;color:var(--muted);font-size:16.5px;word-break:break-all}
+.contact-note{border-top:1px solid var(--line);margin-top:14px;padding-top:16px;color:var(--muted)}
+form label{display:block;font-weight:700;font-size:15.5px;margin:0 0 6px}
+form .field{margin-bottom:18px}
+form input,form textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#f8fafc;
+  padding:12px 14px;font-family:Rajdhani,sans-serif;font-size:17px;color:var(--ink);min-height:48px}
+form textarea{min-height:130px;resize:vertical}
+form input:focus,form textarea:focus{outline:2px solid var(--teal);outline-offset:1px;background:#fff}
+form .btn{width:100%;justify-content:center}
+
+/* footer */
+footer{margin-top:90px;border-top:1px solid var(--line);padding:36px 0 44px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}
+.foot-top .logo{margin-right:auto}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-nav a{color:var(--ink);font-weight:600;padding:8px 2px}
+.foot-nav a:hover{color:var(--teal);text-decoration:none}
+.foot-socials{display:flex;gap:10px}
+.foot-socials a{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.foot-socials svg{width:18px;height:18px}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;border-top:1px solid var(--line);
+  margin-top:26px;padding-top:20px;color:var(--muted);font-size:15.5px}
+
+@media (max-width:1023px){
+  .menu-btn{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);
+    flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 20px;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px rgba(21,32,54,.10)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 2px;border-bottom:1px solid var(--line)}
+  .nav-links .btn-contact{margin-top:14px;text-align:center;padding:13px!important}
+  header{position:sticky}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .avatar-box{order:-1}
+  .hero .intro{margin-left:auto;margin-right:auto}
+  .cta,.socials{justify-content:center}
+  .about-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}
+  .projects-grid,.certs-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:60px 0 8px}
+  .wrap{padding:0 18px}
+  .projects-grid,.certs-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .cta .btn{flex:1;justify-content:center}
+  .timeline::before{left:19px}
+  .t-item{width:auto;margin-left:56px!important;margin-right:0!important}
+  .t-item .t-dot{left:-56px!important;right:auto!important}
+  .achievement{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">MARCO<span>.</span>MAGDY</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a class="btn-contact" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 01 Hero -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Computers &amp; Information Technology Student · FCIT</p>
+      <h1>Marco <span class="last">Magdy</span></h1>
+      <p class="role">Computer Science Student <span class="slash">/</span> Networking &amp; Cybersecurity</p>
+      <p class="intro">Third-year student at Innovation University in Cairo. I build working projects, study networks and security hands-on, and I am looking for an internship or training where I can do real work.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">View My Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/marco-magdyy1407" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/marco-magdy147" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/marco-magdyy1407" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+        <a href="mailto:marcomeco94@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div class="avatar-box">
+      <div class="avatar" role="img" aria-label="Marco Magdy initials"><span class="mm">MM</span></div>
+      <div><span class="open-badge"><span class="dot"></span>Open to Internships</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 About -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>About <span class="teal">Me</span></h2>
+      <p>Networking and cybersecurity student who learns by building.</p>
+    </div>
+    <div class="about-grid">
+      <div class="card about-main">
+        <p>I am a third-year Computers and Information Technology student at Innovation University. My main direction is networking and cybersecurity, and most of what I know came from building things and testing them, not from reading alone.</p>
+        <p>So far that means an ontology-based security knowledge system, an implementation of a published NFA minimization algorithm, a team web app with real access control, and two full network designs in Packet Tracer. Outside coursework I keep taking structured training — Cisco, Red Hat, Mahara-Tech and NTI — and I was selected by my college as a Red Hat Academy Student Ambassador.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">3rd</div><div class="lbl">Year</div></div>
+          <div class="stat"><div class="num">6</div><div class="lbl">Projects</div></div>
+          <div class="stat"><div class="num">12</div><div class="lbl">Certificates</div></div>
+          <div class="stat"><div class="num">2028</div><div class="lbl">Graduation</div></div>
+        </div>
+      </div>
+      <div class="side-cards">
+        <div class="card side-card">
+          <div class="icon-chip ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
+          <h3>Academic Background</h3>
+          <p>B.Sc. in Computers &amp; Information Technology, Faculty of Computers &amp; Information Technology, Innovation University (2024–2028 expected).</p>
+        </div>
+        <div class="card side-card">
+          <div class="icon-chip ic-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+          <h3>Interests</h3>
+          <p>Networking, cybersecurity, Linux, and data visualization.</p>
+        </div>
+        <div class="card side-card">
+          <div class="icon-chip ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>Goals</h3>
+          <p>Graduate with real practical experience, not just course material. Next step: an internship or training place in cybersecurity or networking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Skills -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills &amp; <span class="purple">Technologies</span></h2>
+      <p>What I use in my projects and coursework, with honest levels.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="card skill-card">
+        <div class="head">
+          <div class="icon-chip ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <h3>Programming Languages</h3>
+        </div>
+        <div class="chips">
+          <span class="chip">Python <span class="lvl">· Intermediate</span></span>
+          <span class="chip">PHP <span class="lvl">· Intermediate</span></span>
+          <span class="chip">JavaScript <span class="lvl">· Intermediate</span></span>
+          <span class="chip">SQL <span class="lvl">· Intermediate</span></span>
+          <span class="chip">Java <span class="lvl">· Learning</span></span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="head">
+          <div class="icon-chip ic-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
+          <h3>Frameworks &amp; Libraries</h3>
+        </div>
+        <div class="chips">
+          <span class="chip">FastAPI <span class="lvl">· Intermediate</span></span>
+          <span class="chip">Streamlit <span class="lvl">· Intermediate</span></span>
+          <span class="chip">Selenium <span class="lvl">· Intermediate</span></span>
+          <span class="chip">React <span class="lvl">· Learning</span></span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="head">
+          <div class="icon-chip ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <h3>Tools &amp; Platforms</h3>
+        </div>
+        <div class="chips">
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Cisco Packet Tracer</span>
+          <span class="chip">Supabase</span>
+          <span class="chip">Kali Linux <span class="lvl">· Learning</span></span>
+          <span class="chip">Wireshark <span class="lvl">· Learning</span></span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="head">
+          <div class="icon-chip ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+          <h3>Soft Skills</h3>
+        </div>
+        <div class="chips">
+          <span class="chip">Teamwork</span>
+          <span class="chip">Project presentation &amp; defense</span>
+          <span class="chip">Arabic <span class="lvl">· Native</span></span>
+          <span class="chip">English <span class="lvl">· B1, working toward B2</span></span>
+          <span class="chip">Italian <span class="lvl">· Basics</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><b>Intermediate</b> — built at least one project with it</span>
+      <span><b>Learning</b> — currently studying</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Projects -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Featured <span class="teal">Projects</span></h2>
+      <p>Course projects and builds I can walk through and explain.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+      <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Data</button>
+      <button class="filter-btn" data-filter="security" aria-pressed="false">Security &amp; Networks</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+
+      <article class="card project" data-cat="ai">
+        <div class="thumb thumb-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>AI &amp; Data</span><span>2026</span><span>Course Project</span></div>
+          <h3>CyberShield</h3>
+          <p>A cybersecurity knowledge system built on an OWL ontology — 31 classes, 6 object properties, 3 data properties, 15 individuals — with HermiT reasoning. The Streamlit app includes a Reasoning Center, Explorer, Knowledge Graph and Simulation Lab.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">OWL</span><span class="chip">Streamlit</span><span class="chip">SQLite</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147/CyberShield_Owl" target="_blank" rel="noopener">Source code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card project" data-cat="ai">
+        <div class="thumb thumb-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="10" cy="18" r="3"/><path d="M8.6 7.2 15.2 7.7M7.3 8.8l1.6 6.4M15.8 10.4l-3.6 5" stroke-linecap="round"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>AI &amp; Data</span><span>2026</span><span>Theoretical CS</span></div>
+          <h3>NFA Minimization</h3>
+          <p>An implementation of the Bianchini et al. (2024, Elsevier) incremental NFA minimization algorithm. FastAPI backend with a React front end, graph-colouring algorithms with a DOUBTS counter, tested on 300 random NFAs.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147/NFA-Minimization" target="_blank" rel="noopener">Source code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card project" data-cat="web">
+        <div class="thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>Web</span><span>2026</span><span>Team Project</span></div>
+          <h3>TaskFlow</h3>
+          <p>A task management web app built with PHP and Supabase, with row-level security enforcing who can see and change each task. My part was the PHP web code and the integration tests IT-01 to IT-06 — 16 of 16 tests passing.</p>
+          <div class="chips"><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Selenium</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147" target="_blank" rel="noopener">GitHub profile
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card project" data-cat="security">
+        <div class="thumb thumb-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M12 12v0"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>Security &amp; Networks</span><span>2026</span><span>Packet Tracer</span></div>
+          <h3>Network Designs</h3>
+          <p>Two complete network designs in Cisco Packet Tracer: a two-campus university network with VLANs, RIPv2 and DHCP, and a hotel network with 8 department VLANs, OSPF, SSH access and port security.</p>
+          <div class="chips"><span class="chip">Packet Tracer</span><span class="chip">OSPF</span><span class="chip">VLANs</span><span class="chip">ACLs</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147" target="_blank" rel="noopener">GitHub profile
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card project" data-cat="ai">
+        <div class="thumb thumb-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>AI &amp; Data</span><span>Pinned on GitHub</span></div>
+          <h3>NavBot-3D</h3>
+          <p>A 3D navigation robot project, pinned on my GitHub profile.</p>
+          <div class="chips"><span class="chip">Robotics</span><span class="chip">3D</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147" target="_blank" rel="noopener">GitHub profile
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card project" data-cat="web">
+        <div class="thumb thumb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M2 12h20v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/><path d="m9.5 8.5 2 2 3.5-3.5"/></svg></div>
+        <div class="body">
+          <div class="meta"><span>Web</span><span>Pinned on GitHub</span></div>
+          <h3>Online-Voting</h3>
+          <p>An online voting system project, pinned on my GitHub profile.</p>
+          <div class="chips"><span class="chip">Web App</span></div>
+          <div class="links"><a href="https://github.com/marco-magdy147" target="_blank" rel="noopener">GitHub profile
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 05 Education -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="teal">Education</span></h2>
+      <p>Where I am building my foundations.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot dot-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></div>
+        <div class="card t-card">
+          <div class="t-top">
+            <span class="t-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2024 – Expected 2028</span>
+            <span class="badge badge-current">Current</span>
+          </div>
+          <h3>B.Sc. in Computers &amp; Information Technology</h3>
+          <p class="t-org">Faculty of Computers &amp; Information Technology · Innovation University</p>
+          <p class="t-loc">Cairo, Egypt · Third year</p>
+          <ul>
+            <li>Relevant coursework: Theoretical Computer Science, Software Verification, Web Development, Data Visualization, Software Engineering, Fundamentals of AI</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot dot-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <div class="card t-card">
+          <div class="t-top">
+            <span class="t-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026</span>
+            <span class="badge badge-current">In Progress</span>
+          </div>
+          <h3>Junior Cybersecurity Analyst Career Path</h3>
+          <p class="t-org">Cisco Networking Academy</p>
+          <ul>
+            <li>120-hour path of 6 courses. First course, Introduction to Cybersecurity, completed in December 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Experience -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience &amp; <span class="purple">Activities</span></h2>
+      <p>Roles, training and communities I have been part of.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot dot-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <div class="card t-card">
+          <div class="t-top">
+            <span class="t-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026 – Present</span>
+            <span class="t-type">Student Activity</span>
+          </div>
+          <h3>Red Hat Academy Student Ambassador</h3>
+          <p class="t-org">Innovation University</p>
+          <p class="t-loc">Cairo, Egypt</p>
+          <ul>
+            <li>Selected by the college to represent the Red Hat Academy program among students.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot dot-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg></div>
+        <div class="card t-card">
+          <div class="t-top">
+            <span class="t-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Starting Jan 2027</span>
+            <span class="t-type">Training</span>
+          </div>
+          <h3>CyberHub Participant</h3>
+          <p class="t-org">Tech Visions</p>
+          <p class="t-loc">Live online · 6 weeks</p>
+          <ul>
+            <li>Accepted into a six-week live cybersecurity training covering networking, Linux, Windows &amp; Active Directory, defensive and offensive security, and GRC.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Certificates -->
+<section id="certificates">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Certificates &amp;<br><span class="green">Achievements</span></h2>
+      <p>Credentials and milestones I have earned.</p>
+    </div>
+    <div class="certs-grid" id="certsGrid"></div>
+    <div class="card achievement">
+      <div class="icon-chip ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></div>
+      <div>
+        <h3>Red Hat Academy Student Ambassador</h3>
+        <p>Innovation University · 2026 · Selected by the college to represent the Red Hat Academy program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Get in <span class="purple">Touch</span></h2>
+      <p>Open to internships, training and project collaboration.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card contact-card">
+        <div class="contact-row">
+          <div class="icon-chip ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><h3>Email</h3><a class="val" href="mailto:marcomeco94@gmail.com">marcomeco94@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-chip ic-purple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></div>
+          <div><h3>LinkedIn</h3><a class="val" href="https://www.linkedin.com/in/marco-magdyy1407" target="_blank" rel="noopener">linkedin.com/in/marco-magdyy1407</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-chip ic-green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></div>
+          <div><h3>GitHub</h3><a class="val" href="https://github.com/marco-magdy147" target="_blank" rel="noopener">github.com/marco-magdy147</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-chip ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><h3>Location</h3><p>Cairo, Egypt · Open to remote</p></div>
+        </div>
+        <p class="contact-note">Languages: Arabic (native), English (B1, working toward B2), Italian (basics).</p>
+      </div>
+      <div class="card contact-card">
+        <form id="contactForm">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email address</label>
+            <input id="fEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" placeholder="Hi, I would like to talk about..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+            Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 09 Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo" href="#top">MARCO<span>.</span>MAGDY</a>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="foot-socials">
+        <a href="https://github.com/marco-magdy147" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/marco-magdyy1407" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+        <a href="mailto:marcomeco94@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Marco Magdy. All rights reserved.</span>
+      <span>Built from the FCIT Student Portfolio Template.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+function setMenu(open){
+  navLinks.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  menuBtn.innerHTML=open
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+}
+menuBtn.addEventListener('click',function(){setMenu(!navLinks.classList.contains('open'));});
+navLinks.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+// Project filters
+var filterBtns=document.querySelectorAll('.filter-btn');
+var projects=document.querySelectorAll('#projectsGrid .project');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    filterBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true');
+    var f=btn.getAttribute('data-filter');
+    projects.forEach(function(p){
+      p.hidden=!(f==='all'||p.getAttribute('data-cat')===f);
+    });
+  });
+});
+
+// Certificates
+var certs=[
+  {name:'Certificate of Excellence',issuer:'Faculty of Computers &amp; Information Technology, Innovation University',date:'Egyptian Collegiate Programming Contest (ECPC) — Advanced Placement among participating teams',status:'verified'},
+  {name:'Certificate of Appreciation',issuer:'Faculty of Computers &amp; Information Technology, Innovation University',date:'Great effort and support during Orientation Day',status:'verified'},
+  {name:'Certificate of Appreciation',issuer:'Innovation University',date:'Outstanding contribution and dedicated support throughout the 2026–2027 Admission Process',status:'verified'},
+  {name:'Ethical Hacker',issuer:'Cisco Networking Academy',date:'Issued Dec 2026',status:'verified'},
+  {name:'Introduction to Cybersecurity',issuer:'Cisco Networking Academy',date:'Issued Dec 2026',status:'verified'},
+  {name:'CCNA: Introduction to Networks',issuer:'Cisco Networking Academy',date:'Issued May 2026',status:'verified'},
+  {name:'RH104: Getting Started with Linux',issuer:'Red Hat',date:'Issued Mar 2026',status:'verified'},
+  {name:'Ethical Hacking',issuer:'Mahara-Tech',date:'Issued Dec 2026',status:'verified'},
+  {name:'Foundations of Penetration Testing',issuer:'NTI',date:'Aug–Sep 2026 · 120 hours',status:'verified'},
+  {name:'Introduction to Software Testing Concepts &amp; Techniques',issuer:'',date:'Issued 20 Nov 2026',status:'verified'},
+  {name:'Network Fundamentals',issuer:'',date:'Issued Jul 2026',status:'verified'},
+  {name:'CyberSec For All',issuer:'',date:'Issued Jul 2026',status:'verified'},
+  {name:'Junior Cybersecurity Analyst Career Path',issuer:'Cisco Networking Academy',date:'Course 1 of 6 done',status:'progress'},
+  {name:'Cyber Security for Beginners Badge',issuer:'Mahara-Tech',date:'One course left: Red Hat Linux Administration 1',status:'progress'},
+  {name:'CCNA 200-301',issuer:'Revision course',date:'Currently revising',status:'progress'}
+];
+var awardSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg>';
+var calSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+document.getElementById('certsGrid').innerHTML=certs.map(function(c){
+  var verified=c.status==='verified';
+  return '<article class="card cert">'
+    +'<div class="top"><div class="icon-chip '+(verified?'ic-green':'ic-amber')+'">'+awardSvg+'</div>'
+    +'<span class="badge '+(verified?'badge-verified':'badge-progress')+'">'+(verified?'Verified':'In Progress')+'</span></div>'
+    +'<h3>'+c.name+'</h3>'+(c.issuer?'<p class="issuer">'+c.issuer+'</p>':'')
+    +'<p class="issued">'+calSvg+c.date+'</p></article>';
+}).join('');
+
+// Contact form -> mailto
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('fName').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
+  var msg=document.getElementById('fMsg').value.trim();
+  var subject='Portfolio contact from '+name;
+  var body=msg+'\n\n— '+name+' ('+email+')';
+  window.location.href='mailto:marcomeco94@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
